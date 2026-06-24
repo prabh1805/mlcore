@@ -1,0 +1,9 @@
+# Compiled binaries
+main
+test
+
+# Object files
+*.o
+
+# macOS
+.DS_Store
