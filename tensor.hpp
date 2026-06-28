@@ -36,6 +36,20 @@ class Tensor {
             }
             return data[index];
         }
+        const T& at(const std::vector<size_t>& indices)  
+        const{
+            if(indices.size() != shape.size()) {
+                throw std::out_of_range("Number of indices does not match tensor dimensions.");
+            }
+            size_t index = 0;
+            for (size_t i = 0; i < indices.size(); ++i) {
+                if (indices[i] >= shape[i]) {
+                    throw std::out_of_range("Index is out of bounds.");
+                }
+                index += indices[i] * strides[i];
+            }
+            return data[index];
+        }
         void print1D(){
             bool notFirst = false;
             std::cout << "[";
